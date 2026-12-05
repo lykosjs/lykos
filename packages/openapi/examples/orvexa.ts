@@ -1479,7 +1479,7 @@ const openapi = new OpenAPIManager({
       path: '/uploads',
       summary: 'Upload an asset',
       description:
-        'Example multipart upload operation. Send a "file" part (up to 5 MB) and an optional "folder" text part. The request schema documents upload metadata; the binary file field itself is not expressible with the currently supplied RiserBob schema subset. The file is inspected but not stored.',
+        'Example multipart upload operation. Send a "file" part (up to 5 MB) and an optional "folder" text part. The request schema documents upload metadata; the binary file field itself is not expressible with the currently supplied LykosJS schema subset. The file is inspected but not stored.',
       tags: ['Uploads'],
       isRequired: true,
       request: {
