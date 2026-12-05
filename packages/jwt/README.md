@@ -174,7 +174,6 @@ export interface JwtConfig {
 	| 'ES256'
 	| 'ES384'
 	| 'ES512'
-	| 'EdDSA'
   minSecretLength?: number
 }
 
