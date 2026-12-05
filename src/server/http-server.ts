@@ -1,3 +1,4 @@
+import { isHttpException } from '../../dist'
 import { ErrorHandler } from '../errors/error-handler'
 import { HttpError } from '../errors/http-error'
 import { requireJsonContentType } from '../http/content-negotiation'
@@ -166,7 +167,10 @@ export const HttpServer = (
 
         return ErrorHandler.handle(new Error('Handler did not send a response'))
       } catch (error) {
-        console.error('An error occurred while handling the request', error)
+        if (!isHttpException(error) && !(error instanceof HttpError)) {
+          console.error('An error occurred while handling the request', error)
+        }
+
         return ErrorHandler.handle(error)
       }
     },
