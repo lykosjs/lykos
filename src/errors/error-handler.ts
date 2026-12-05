@@ -1,13 +1,34 @@
+import { isHttpException } from '../../dist'
 import { HttpError } from './http-error'
 
 export class ErrorHandler {
   static handle(error: unknown): Response {
-    if (error instanceof HttpError) {
-      return Response.json({ error: error.message }, { status: error.status })
+    if (isHttpException(error)) {
+      return Response.json(error.toJSON(), {
+        status: error.statusCode,
+      })
     }
 
-    console.error('[LykosJS]  An unexpected error occurred!', error)
+    if (error instanceof HttpError) {
+      return Response.json(
+        {
+          success: false,
+          message: error.message,
+        },
+        {
+          status: error.status,
+        },
+      )
+    }
 
-    return Response.json({ error: 'Internal Server Error' }, { status: 500 })
+    console.error('[LykosJS] An unexpected error occurred!', error)
+
+    return Response.json(
+      {
+        success: false,
+        message: 'Internal Server Error',
+      },
+      { status: 500 },
+    )
   }
 }
