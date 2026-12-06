@@ -1,6 +1,7 @@
-import type { ContextMiddleware } from "../types/context-middleware"
-import type { Context } from "../types/ctx"
-import { HttpMethodEnum } from "../types/method"
+import type { ContextMiddleware } from '../types/context-middleware'
+import type { Context } from '../types/ctx'
+import { HttpMethodEnum } from '../types/method'
+import { ErrorHandler } from '../errors/error-handler'
 
 export interface CorsOptions {
   /**
@@ -107,7 +108,15 @@ export const corsMiddleware = (options: CorsOptions): ContextMiddleware<Context>
       })
     }
 
-    const response = await next()
+    let response: Response
+
+    try {
+      response = await next()
+    } catch (error) {
+      // Convert thrown errors into a Response so CORS headers are still applied.
+      response = ErrorHandler.handle(error)
+    }
+
     const responseHeaders = new Headers(response.headers)
 
     for (const [name, value] of headers) {

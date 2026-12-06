@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { corsMiddleware } from '../../../src/middleware/cors-middleware'
 import { HttpMethodEnum } from '../../../src/types/method'
-import type { Context, ContextMiddleware, Reply } from '../../../src'
+import { BadRequestException, HttpError, type Context, type ContextMiddleware, type Reply } from '../../../src'
 
 describe('corsMiddleware', () => {
   const originalConsoleError = console.error
@@ -311,13 +311,68 @@ describe('corsMiddleware', () => {
     expect(response.headers.get('Vary')).toBe('Accept-Encoding, Origin')
   })
 
-  it('should propagate errors thrown by next', async () => {
+  it('should convert errors thrown by next into a 500 response with CORS headers', async () => {
+    console.error = mock(() => {})
+
     const middleware = corsMiddleware({ origin: '*' })
 
-    await expect(
-      execute(middleware, createRequest(), async () => {
-        throw new Error('Downstream failed')
-      }),
-    ).rejects.toThrow('Downstream failed')
+    const response = await execute(middleware, createRequest(), async () => {
+      throw new Error('Downstream failed')
+    })
+
+    expect(response.status).toBe(500)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*')
+    expect(await response.json()).toEqual({
+      success: false,
+      message: 'Internal Server Error',
+    })
+  })
+
+  it('should keep the HttpError status and apply CORS headers when next throws', async () => {
+    const middleware = corsMiddleware({
+      origin: 'https://example.com',
+      credentials: true,
+    })
+
+    const response = await execute(
+      middleware,
+      createRequest(HttpMethodEnum.POST, 'https://example.com'),
+      async () => {
+        throw new HttpError(401, 'Token is invalid or expired')
+      },
+    )
+
+    expect(response.status).toBe(401)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://example.com')
+    expect(response.headers.get('Access-Control-Allow-Credentials')).toBe('true')
+    expect(await response.json()).toEqual({
+      success: false,
+      message: 'Token is invalid or expired',
+    })
+  })
+
+  it('should keep the HttpException status and body and apply CORS headers when next throws', async () => {
+    const middleware = corsMiddleware({
+      origin: 'https://example.com',
+      credentials: true,
+    })
+
+    const response = await execute(
+      middleware,
+      createRequest(HttpMethodEnum.POST, 'https://example.com'),
+      async () => {
+        throw new BadRequestException({
+          success: false,
+          message: 'Invalid email or password',
+          remainingAttempts: 2,
+        })
+      },
+    )
+
+    expect(response.status).toBe(400)
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://example.com')
+
+    const body = await response.json()
+    expect(body.message).toBe('Invalid email or password')
   })
 })
