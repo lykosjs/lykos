@@ -1,4 +1,4 @@
-import { isHttpException } from '../../dist'
+import { isHttpException } from './exceptions/http-exception'
 import { HttpError } from './http-error'
 
 export class ErrorHandler {
