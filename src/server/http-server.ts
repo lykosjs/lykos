@@ -1,4 +1,4 @@
-import { isHttpException } from '../../dist'
+import { isHttpException } from '../errors/exceptions/http-exception'
 import { ErrorHandler } from '../errors/error-handler'
 import { HttpError } from '../errors/http-error'
 import { requireJsonContentType } from '../http/content-negotiation'
