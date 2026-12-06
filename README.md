@@ -266,7 +266,7 @@ Copyright © 2026 Zen Allaham — LykosJS
 <div align="center">
 
 <img
-  src="https://res.cloudinary.com/dgagbheuj/image/upload/v1795313052/muvd4yk1qmoa3kmdql43.png"
+  src="https://res.cloudinary.com/dgagbheuj/image/upload/v1796517031/xa2ap97zz4dr06epqsqo.png"
   alt="LykosJS — Built for Speed. Designed for Scale."
   width="100%"
 />
