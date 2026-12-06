@@ -1,6 +1,8 @@
 import type { NextFunc } from '../types/context-middleware'
 import type { Context } from '../types/ctx'
 import type { Reply } from '../types/reply'
+import { isHttpException } from '../errors/exceptions/http-exception'
+import { HttpError } from '../errors/http-error'
 
 const colors = {
   reset: '\x1b[0m',
@@ -18,7 +20,18 @@ export const createLoggerMiddleware = () => {
       statusCode = response.status
       return response
     } catch (error) {
-      console.log('[LykosJS] Request failed.', error)
+      // Read the real status from known HTTP errors instead of the default 500.
+      if (isHttpException(error)) {
+        statusCode = error.statusCode
+      } else if (error instanceof HttpError) {
+        statusCode = error.status
+      }
+
+      // Only print the full stack trace for unexpected (5xx) errors.
+      if (statusCode >= 500) {
+        console.error('[LykosJS] Request failed.', error)
+      }
+
       throw error
     } finally {
       const duration = (performance.now() - startTime).toFixed(2)
