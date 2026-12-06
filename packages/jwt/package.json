@@ -39,7 +39,7 @@
     "jsonwebtoken": "^9.0.3"
   },
   "peerDependencies": {
-    "lykosjs": "^1.0.0"
+    "lykosjs": "^1.0.1"
   },
   "devDependencies": {
     "@types/bun": "latest",
