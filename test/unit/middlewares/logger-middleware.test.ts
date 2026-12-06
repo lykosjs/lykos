@@ -3,8 +3,8 @@ import { createLoggerMiddleware } from '../../../src/middleware/logger-middlewar
 import { HttpError } from '../../../src/errors/http-error'
 import { HttpMethodEnum } from '../../../src/types/method'
 import type { Context, Reply } from '../../../src'
-import { TooManyRequestsException } from '../../../dist'
-import { BadRequestException } from '../../../dist'
+import { TooManyRequestsException } from '../../../src'
+import { BadRequestException } from '../../../src'
 
 describe('loggerMiddleware', () => {
   const originalConsoleLog = console.log
