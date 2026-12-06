@@ -9,11 +9,11 @@
       },
       "devDependencies": {
         "@types/bun": "latest",
-        "lykosjs": "^1.0.0",
+        "lykosjs": "^1.0.1",
         "typescript": "^5.9.3",
       },
       "peerDependencies": {
-        "lykosjs": "^1.0.0",
+        "lykosjs": "^1.0.1",
       },
     },
   },
@@ -50,7 +50,7 @@
 
     "lodash": ["lodash@4.18.1", "", {}, "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="],
 
-    "lykosjs": ["lykosjs@1.0.0", "", { "dependencies": { "@lykosjs/cookie": "^1.0.0", "@socket.io/bun-engine": "^0.1.2", "socket.io": "^4.8.4" }, "peerDependencies": { "typescript": "^7.0.2" }, "bin": { "lykosjs": "dist/cli.js" } }, "sha512-b6ENDgZ/leRjIw/Lb3a8Il35L06S/i2extaFPoblKVNpBh67AFoCF4mUW5XtPMM62MKaZT0AUJrtjl878mn7MA=="],
+    "lykosjs": ["lykosjs@1.0.1", "", { "dependencies": { "@lykosjs/cookie": "^1.0.0", "@socket.io/bun-engine": "^0.1.2", "socket.io": "^4.8.4" }, "peerDependencies": { "typescript": "^7.0.2" }, "bin": { "lykosjs": "dist/cli.js" } }, "sha512-khfxT+sKA9dKY7YWO+h+YrGZ2rmPOrO3PCdoaNcSJlCBrPI3tjx+Hawh+xIIDAZo0PM1bKGOp3pH41NEXMuKZg=="],
 
     "mime-db": ["mime-db@1.52.0", "", {}, "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg=="],
 

@@ -39,11 +39,11 @@
     "cloudinary": "^2.5.1"
   },
   "peerDependencies": {
-    "lykosjs": "^1.0.0"
+    "lykosjs": "^1.0.1"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "lykosjs": "^1.0.0",
+    "lykosjs": "^1.0.1",
     "typescript": "^5.9.3"
   }
 }
