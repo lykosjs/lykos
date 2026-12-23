@@ -6,6 +6,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating, and 
 
 ## Ways to Contribute
 
+- Introduce new ideas
 - Report bugs and unexpected behavior.
 - Suggest features or improvements.
 - Improve documentation.
